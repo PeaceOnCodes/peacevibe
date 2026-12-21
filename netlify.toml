@@ -1,0 +1,4 @@
+# BorrowBoard is a plain static site (HTML, CSS and vanilla JS) with no
+# framework, package manager or build step. The deployable site lives in dist/.
+[build]
+  publish = "dist"

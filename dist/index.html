@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BorrowBoard</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <svg class="tide" viewBox="0 0 1440 960" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="wash" x1="0" y1="1" x2="1" y2=".2">
+          <stop stop-color="var(--water-a)" stop-opacity=".05"/>
+          <stop offset=".5" stop-color="var(--water-a)" stop-opacity=".36"/>
+          <stop offset="1" stop-color="var(--water-b)" stop-opacity=".16"/>
+        </linearGradient>
+        <linearGradient id="fold" x1=".25" y1=".68" x2=".78" y2=".18">
+          <stop stop-color="var(--water-a)" stop-opacity=".12"/>
+          <stop offset=".43" stop-color="var(--water-b)" stop-opacity=".08"/>
+          <stop offset=".7" stop-color="var(--water-glint)" stop-opacity=".55"/>
+          <stop offset="1" stop-color="var(--water-a)" stop-opacity=".18"/>
+        </linearGradient>
+        <linearGradient id="thread">
+          <stop stop-color="var(--water-glint)" stop-opacity="0"/>
+          <stop offset=".52" stop-color="var(--water-glint)" stop-opacity=".85"/>
+          <stop offset="1" stop-color="var(--water-glint)" stop-opacity=".15"/>
+        </linearGradient>
+        <filter id="rim-bend" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feImage id="rim-map" width="100%" height="100%" preserveAspectRatio="none" result="surface"/>
+          <feDisplacementMap in="SourceGraphic" in2="surface" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+      <path fill="url(#wash)" d="M-20 642C270 132 590 516 875 179S1340 103 1510 -180V-220H-20Z"/>
+      <path fill="url(#fold)" stroke="url(#thread)" stroke-width="2" d="M-25 563C270 120 562 514 897 160S1239 150 1480 -165V60C1170 -66 1041 77 858 256S350 205 -25 725Z"/>
+      <path fill="url(#wash)" stroke="url(#thread)" stroke-width="1.5" d="M-80 960C227 818 154 460 602 431S1010 41 1510 119V1050H-80Z"/>
+      <path fill="url(#fold)" stroke="url(#thread)" stroke-width="2" d="M-20 1040C275 581 567 980 966 534S1480 377 1510 294V713C1232 477 1039 695 865 828S277 769 -20 1170Z"/>
+    </svg>
+    <aside aria-label="Workspace navigation"></aside>
+    <div id="shade" onclick="drawer(false)"></div>
+    <header></header>
+    <main tabindex="-1"></main>
+    <dialog aria-labelledby="dialogTitle"></dialog>
+    <div role="status" id="toast"></div>
+    <script src="icons.js"></script>
+    <script src="model.js"></script>
+    <script src="workspace.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
